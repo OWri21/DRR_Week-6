@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UQ DDR Practice Cases</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --uq-purple: #51247A;
+    --uq-purple-light: #6b3fa0;
+    --uq-purple-dark: #3a1856;
+    --uq-gold: #BB9D65;
+    --uq-gold-light: #d4b97e;
+    --uq-gold-pale: #f5eddc;
+    --bg: #f8f6fb;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --text-light: #5a5a7a;
+    --border: #e0d6f0;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(81,36,122,0.10);
+    --shadow-deep: 0 8px 40px rgba(81,36,122,0.18);
+
+    /* case accent colours */
+    --ibs-dark: #1a4a2e;
+    --ibs-mid: #2d7d4e;
+    --ibs-light: #e8f5ee;
+    --chol-dark: #1a2a5c;
+    --chol-mid: #2d4a9e;
+    --chol-light: #e8ecf8;
+    --mal-dark: #5c2d1a;
+    --mal-mid: #9e4a2d;
+    --mal-light: #f8ece8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, var(--uq-purple-dark) 0%, var(--uq-purple) 55%, #6b3fa0 100%);
+    color: white; padding: 28px 40px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 4px 32px rgba(81,36,122,0.35);
+    position: relative; overflow: hidden;
+  }
+  .header::before { content:''; position:absolute; top:-60px; right:-60px; width:220px; height:220px; border-radius:50%; background:rgba(187,157,101,0.15); }
+  .header::after  { content:''; position:absolute; bottom:-80px; left:20%; width:300px; height:300px; border-radius:50%; background:rgba(255,255,255,0.04); }
+  .header-left { position:relative; z-index:1; }
+  .uq-badge { display:inline-flex; align-items:center; gap:10px; background:rgba(187,157,101,0.25); border:1px solid var(--uq-gold); border-radius:30px; padding:5px 14px; font-size:12px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--uq-gold-light); margin-bottom:12px; }
+  .header h1 { font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:700; line-height:1.2; }
+  .header h1 span { color:var(--uq-gold-light); }
+  .header-sub { font-size:13px; opacity:.8; margin-top:5px; font-weight:300; }
+  .header-right { position:relative; z-index:1; }
+  .clinic-label { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px 18px; font-size:13px; line-height:1.6; }
+  .clinic-label strong { color:var(--uq-gold-light); display:block; font-size:15px; }
+
+  /* ── QUOTE BAR ── */
+  .quote-bar { background:var(--uq-gold-pale); border-left:5px solid var(--uq-gold); padding:14px 40px; display:flex; align-items:center; gap:14px; min-height:56px; }
+  .quote-icon { font-size:24px; color:var(--uq-gold); flex-shrink:0; }
+  .quote-text { font-family:'Playfair Display',serif; font-size:15px; font-style:italic; color:var(--uq-purple); transition:opacity 0.5s; flex:1; }
+  .quote-author { font-size:12px; color:var(--uq-gold); font-weight:600; white-space:nowrap; margin-left:8px; }
+
+  /* ── MAIN ── */
+  .main { max-width:1100px; margin:0 auto; padding:32px 24px; }
+
+  /* ── TABS ── */
+  .tabs { display:flex; gap:6px; background:var(--white); border-radius:12px; padding:6px; margin-bottom:28px; box-shadow:var(--shadow); }
+  .tab-btn { flex:1; padding:10px 16px; border:none; border-radius:9px; background:transparent; color:var(--text-light); font-family:'DM Sans',sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .tab-btn:hover { background:var(--uq-gold-pale); color:var(--uq-purple); }
+  .tab-btn.active { background:var(--uq-purple); color:white; box-shadow:0 2px 10px rgba(81,36,122,0.3); }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+
+  /* ── AFFIRMATION ── */
+  .affirmation { background:linear-gradient(120deg,var(--uq-purple),var(--uq-purple-light)); border-radius:var(--radius); padding:20px 28px; margin-bottom:24px; display:flex; align-items:center; gap:16px; color:white; box-shadow:var(--shadow-deep); }
+  .affirmation-icon { font-size:28px; flex-shrink:0; }
+  .affirmation-text .af-title { font-size:16px; color:var(--uq-gold-light); font-weight:600; display:block; margin-bottom:4px; }
+  .affirmation-text .af-body { font-size:13.5px; opacity:.9; line-height:1.6; }
+
+  /* ── CASE SELECTOR ── */
+  .selector-section { background:var(--white); border-radius:var(--radius); padding:20px 24px; margin-bottom:20px; box-shadow:var(--shadow); display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .selector-label { font-weight:600; color:var(--uq-purple); font-size:15px; white-space:nowrap; }
+  .condition-select { flex:1; min-width:200px; padding:12px 16px; border:2px solid var(--border); border-radius:10px; background:var(--bg); font-family:'DM Sans',sans-serif; font-size:15px; color:var(--text); cursor:pointer; outline:none; transition:border 0.2s; }
+  .condition-select:focus { border-color:var(--uq-purple); }
+  .patient-field { flex:1; min-width:160px; padding:11px 16px; border:2px solid var(--border); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:15px; color:var(--text); background:var(--white); outline:none; transition:border 0.2s; }
+  .patient-field:focus { border-color:var(--uq-purple); }
+  .condition-hint { background:var(--uq-gold-pale); border:1px solid var(--uq-gold); border-radius:10px; padding:10px 16px; font-size:13px; color:var(--uq-purple); line-height:1.5; margin-bottom:20px; }
+  .condition-hint strong { color:var(--uq-gold); }
+
+  /* ── PROGRESS ── */
+  .progress-wrap { background:var(--white); border-radius:var(--radius); padding:16px 22px; margin-bottom:20px; box-shadow:var(--shadow); display:flex; align-items:center; gap:16px; }
+  .progress-label { font-size:13px; font-weight:600; color:var(--uq-purple); white-space:nowrap; }
+  .progress-track { flex:1; height:8px; background:var(--border); border-radius:99px; overflow:hidden; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,var(--uq-purple),var(--uq-gold)); border-radius:99px; transition:width 0.4s ease; width:0%; }
+  .progress-pct { font-size:13px; font-weight:600; color:var(--uq-gold); min-width:38px; text-align:right; }
+
+  /* ── PART 2 DIVIDER ── */
+  .part2-divider { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+  .part2-divider-line { flex:1; height:2px; background:linear-gradient(90deg,var(--uq-gold),transparent); border-radius:99px; }
+  .part2-divider-line.right { background:linear-gradient(270deg,var(--uq-gold),transparent); }
+  .part2-badge { background:linear-gradient(135deg,var(--uq-gold),var(--uq-gold-light)); color:var(--uq-purple-dark); border-radius:30px; padding:7px 20px; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap; }
+
+  /* ── FUNNEL HEADER ── */
+  .funnel-header { background:var(--white); border-radius:var(--radius); padding:22px 28px; margin-bottom:20px; box-shadow:var(--shadow); display:flex; align-items:center; gap:16px; }
+  .funnel-icon { font-size:32px; }
+  .funnel-title { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--uq-purple); }
+  .funnel-subtitle { font-size:13px; color:var(--text-light); margin-top:2px; }
+
+  /* ── STEP CARDS ── */
+  .steps-grid { display:flex; flex-direction:column; gap:16px; }
+  .step-card { background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:box-shadow 0.2s; }
+  .step-card:hover { box-shadow:var(--shadow-deep); }
+
+  .step-header { display:flex; align-items:center; gap:14px; padding:16px 22px; cursor:pointer; user-select:none; }
+  .step-card:nth-child(1) .step-header { background:linear-gradient(90deg,#3a1856,var(--uq-purple)); color:white; }
+  .step-card:nth-child(2) .step-header { background:linear-gradient(90deg,var(--uq-purple),var(--uq-purple-light)); color:white; }
+  .step-card:nth-child(3) .step-header { background:linear-gradient(90deg,var(--uq-purple-light),#9b6bcb); color:white; }
+  .step-card:nth-child(4) .step-header { background:linear-gradient(90deg,var(--uq-gold),var(--uq-gold-light)); color:var(--uq-purple-dark); }
+
+  .step-num { width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; flex-shrink:0; }
+  .step-card:nth-child(4) .step-num { background:rgba(81,36,122,0.15); }
+  .step-meta { flex:1; }
+  .step-title { font-weight:600; font-size:15px; }
+  .step-desc { font-size:12px; opacity:.85; margin-top:2px; }
+  .step-toggle { font-size:18px; transition:transform 0.3s; }
+  .step-card.open .step-toggle { transform:rotate(180deg); }
+
+  .step-body { padding:0 22px; max-height:0; overflow:hidden; transition:max-height 0.35s ease,padding 0.3s; }
+  .step-card.open .step-body { max-height:700px; padding:18px 22px 22px; }
+
+  .step-guide { background:var(--bg); border-left:4px solid var(--uq-gold); border-radius:0 8px 8px 0; padding:12px 16px; margin-bottom:14px; font-size:13px; color:var(--text-light); line-height:1.7; }
+  .step-guide strong { color:var(--uq-purple); }
+  .step-guide em { color:var(--uq-gold); font-style:normal; font-weight:500; }
+
+  .step-textarea { width:100%; min-height:120px; padding:14px; border:2px solid var(--border); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:14px; color:var(--text); background:var(--white); resize:vertical; outline:none; transition:border 0.2s; line-height:1.6; }
+  .step-textarea:focus { border-color:var(--uq-purple); }
+  .step-textarea::placeholder { color:#b0aac0; }
+  .char-count { text-align:right; font-size:11px; color:var(--text-light); margin-top:5px; }
+
+  /* ── SUMMARY CARD ── */
+  .summary-card { background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); margin-bottom:16px; border:2px solid var(--uq-gold); transition:box-shadow 0.2s; }
+  .summary-card:hover { box-shadow:var(--shadow-deep); }
+  .summary-card .step-header { background:linear-gradient(90deg,#6b4c0a,#a07820,var(--uq-gold)); color:var(--uq-purple-dark); }
+  .summary-card .step-num { background:rgba(81,36,122,0.2); color:var(--uq-purple-dark); font-size:11px; width:42px; height:42px; border-radius:8px; line-height:1.2; text-align:center; }
+  .summary-card .step-title { color:var(--uq-purple-dark); }
+  .summary-card .step-desc { color:rgba(58,24,86,0.75); }
+  .summary-card .step-toggle { color:var(--uq-purple-dark); }
+  .summary-context { background:linear-gradient(135deg,#3a1856,#51247A); color:white; padding:14px 22px; display:flex; align-items:flex-start; gap:14px; font-size:13px; line-height:1.65; }
+  .summary-context-icon { font-size:22px; flex-shrink:0; margin-top:1px; }
+  .summary-context strong { color:var(--uq-gold-light); display:block; margin-bottom:4px; font-size:14px; }
+  .sub-section-label { font-size:12px; font-weight:700; color:var(--uq-gold); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+
+  /* ── DOWNLOAD AREA ── */
+  .download-area { background:var(--white); border-radius:var(--radius); padding:24px; margin-top:24px; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  .download-info { font-size:14px; color:var(--text-light); }
+  .download-info strong { color:var(--uq-purple); display:block; font-size:16px; margin-bottom:4px; }
+  .download-btn { background:linear-gradient(135deg,var(--uq-purple),var(--uq-purple-light)); color:white; border:none; border-radius:10px; padding:13px 28px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:10px; transition:all 0.2s; box-shadow:0 4px 16px rgba(81,36,122,0.3); }
+  .download-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(81,36,122,0.4); }
+  .clear-btn { background:transparent; color:var(--text-light); border:2px solid var(--border); border-radius:10px; padding:11px 20px; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:all 0.2s; }
+  .clear-btn:hover { border-color:#e05757; color:#e05757; }
+
+  /* ── CASE STUDY CARDS ── */
+  .case-intro { background:var(--white); border-radius:var(--radius); padding:22px; margin-bottom:24px; box-shadow:var(--shadow); display:flex; gap:16px; align-items:flex-start; }
+  .case-intro h2 { font-family:'Playfair Display',serif; color:var(--uq-purple); font-size:1.3rem; margin-bottom:6px; }
+  .case-intro p { font-size:14px; color:var(--text-light); line-height:1.6; }
+  .cases-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px; margin-bottom:24px; }
+  .case-card { background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:box-shadow 0.2s,transform 0.2s; }
+  .case-card:hover { box-shadow:var(--shadow-deep); transform:translateY(-3px); }
+  .case-card-header { padding:18px 20px; display:flex; align-items:center; gap:12px; }
+  .case-card.ibs .case-card-header  { background:linear-gradient(120deg,var(--ibs-dark),var(--ibs-mid)); }
+  .case-card.chol .case-card-header { background:linear-gradient(120deg,var(--chol-dark),var(--chol-mid)); }
+  .case-card.mal  .case-card-header { background:linear-gradient(120deg,var(--mal-dark),var(--mal-mid)); }
+  .case-avatar { width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+  .case-name { color:white; font-weight:600; font-size:16px; }
+  .case-tag { background:rgba(187,157,101,0.3); border:1px solid var(--uq-gold); color:var(--uq-gold-light); border-radius:20px; padding:2px 10px; font-size:11px; font-weight:600; letter-spacing:.5px; margin-top:4px; display:inline-block; }
+  .case-card-body { padding:18px 20px; }
+  .case-section-title { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--uq-gold); margin-bottom:6px; margin-top:14px; }
+  .case-section-title:first-child { margin-top:0; }
+  .case-text { font-size:13.5px; color:var(--text); line-height:1.65; }
+  .case-text li { margin-left:16px; margin-bottom:3px; }
+
+  .case-expand-btn { width:100%; padding:11px; border:none; background:var(--bg); color:var(--uq-purple); font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:background 0.2s; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:center; gap:6px; }
+  .case-expand-btn:hover { background:var(--uq-gold-pale); }
+  .case-expanded { display:none; padding:16px 20px; background:var(--bg); border-top:1px solid var(--border); }
+  .case-expanded.open { display:block; }
+
+  .ddr-scaffold { background:white; border-radius:10px; border:1px solid var(--border); overflow:hidden; margin-top:8px; }
+  .scaffold-row { padding:12px 16px; border-bottom:1px solid var(--border); font-size:13px; }
+  .scaffold-row:last-child { border-bottom:none; }
+  .scaffold-row strong { color:var(--uq-purple); display:block; font-size:12px; margin-bottom:4px; font-weight:600; }
+  .scaffold-text { color:var(--text-light); line-height:1.6; }
+  .scaffold-prompt { background:var(--uq-gold-pale); border-left:3px solid var(--uq-gold); padding:8px 12px; border-radius:0 6px 6px 0; font-size:12.5px; color:var(--uq-purple); margin-top:8px; font-style:italic; }
+
+  .use-case-btn { background:linear-gradient(135deg,var(--uq-purple),var(--uq-purple-light)); color:white; border:none; border-radius:8px; padding:9px 18px; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; cursor:pointer; margin-top:14px; transition:all 0.2s; display:flex; align-items:center; gap:8px; }
+  .use-case-btn:hover { opacity:.9; transform:translateY(-1px); }
+
+  /* ── REFERENCE / GUIDE ── */
+  .ref-section { background:var(--white); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); margin-bottom:24px; }
+  .ref-title { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--uq-purple); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .funnel-diagram { display:flex; flex-direction:column; align-items:center; gap:0; margin:20px 0; }
+  .funnel-tier { display:flex; align-items:center; gap:14px; padding:14px 24px; border-radius:8px; width:100%; max-width:560px; margin:3px 0; transition:transform 0.2s; }
+  .funnel-tier:hover { transform:translateX(4px); }
+  .funnel-tier-num { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0; }
+  .funnel-tier-text { font-size:14px; font-weight:500; }
+  .funnel-tier-sub { font-size:11px; opacity:.8; }
+
+  /* ── TOAST ── */
+  .toast { position:fixed; bottom:30px; right:30px; background:var(--uq-purple); color:white; border-radius:12px; padding:14px 22px; font-size:14px; font-weight:500; box-shadow:0 8px 32px rgba(81,36,122,0.4); display:flex; align-items:center; gap:10px; transform:translateY(100px); opacity:0; transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1); z-index:1000; }
+  .toast.show { transform:translateY(0); opacity:1; }
+
+  @media(max-width:680px){
+    .header { padding:20px; flex-direction:column; gap:14px; }
+    .header-right { text-align:left; width:100%; }
+    .main { padding:20px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="uq-badge">UQ Nutrition &amp; Dietetics Clinic</div>
+    <h1>DDR <span>Practice Cases</span></h1>
+    <div class="header-sub">IBS · High Cholesterol · Malnutrition</div>
+  </div>
+  <div class="header-right">
+    <div class="clinic-label">
+      <strong>✦ Part 1:</strong> Assessment (with CE)<br>
+      <strong style="color:var(--uq-gold-light);">✦ Part 2:</strong> Summary → DDR → Goals
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE BAR -->
+<div class="quote-bar">
+  <span class="quote-icon">✦</span>
+  <span class="quote-text" id="quoteText">Loading…</span>
+  <span class="quote-author" id="quoteAuthor"></span>
+</div>
+
+<div class="main">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('builder')" id="tab-builder"><span>📝</span> DDR Builder</button>
+    <button class="tab-btn" onclick="switchTab('cases')" id="tab-cases"><span>🩺</span> Case Studies</button>
+    <button class="tab-btn" onclick="switchTab('guide')" id="tab-guide"><span>📚</span> Funnel Guide</button>
+  </div>
+
+  <!-- ══ BUILDER TAB ══ -->
+  <div class="tab-content active" id="content-builder">
+
+    <!-- Affirmation -->
+    <div class="affirmation">
+      <div class="affirmation-icon" id="affirmIcon">⭐</div>
+      <div class="affirmation-text">
+        <span class="af-title" id="affirmTitle">You've got this!</span>
+        <span class="af-body" id="affirmBody">These new cases will challenge you — and that's exactly the point. Every unfamiliar condition you work through makes you a more versatile, confident clinician.</span>
+      </div>
+    </div>
+
+    <!-- Patient + Case row -->
+    <div class="selector-section">
+      <span class="selector-label">🧑‍⚕️ Patient:</span>
+      <input type="text" class="patient-field" id="patientName" placeholder="e.g. Priya, 34" oninput="updateProgress()" />
+      <span class="selector-label">📋 Condition:</span>
+      <select class="condition-select" id="conditionSelect" onchange="conditionChanged()">
+        <option value="">— Select a condition —</option>
+        <option value="ibs">Irritable Bowel Syndrome (IBS)</option>
+        <option value="chol">Dyslipidaemia / High Cholesterol</option>
+        <option value="mal">Malnutrition</option>
+      </select>
+    </div>
+
+    <!-- Condition hint -->
+    <div id="conditionHintBox" class="condition-hint" style="display:none;">
+      <strong id="condHintTitle">Key Focus Areas:</strong>
+      <div id="condHintBody"></div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <span class="progress-label">🎯 Completion</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+
+    <!-- Part 2 Divider -->
+    <div class="part2-divider">
+      <div class="part2-divider-line"></div>
+      <div class="part2-badge">✦ Part 2 — Stepping Back In</div>
+      <div class="part2-divider-line right"></div>
+    </div>
+
+    <!-- SUMMARY CARD -->
+    <div class="summary-card" id="summaryCard">
+      <div class="step-header" onclick="toggleStep('summary')">
+        <div class="step-num">OPEN<br>SUM.</div>
+        <div class="step-meta">
+          <div class="step-title">Opening Summary — Re-entering the Consultation</div>
+          <div class="step-desc">The bridge from assessment to intervention — acknowledge strengths, summarise findings, introduce the key problem</div>
+        </div>
+        <span class="step-toggle">▼</span>
+      </div>
+      <div class="summary-context">
+        <span class="summary-context-icon">☕</span>
+        <div>
+          <strong>You've just stepped back in after the break.</strong>
+          Re-orient the patient with warmth and confidence. Acknowledge one thing they're doing well, then succinctly introduce the key finding from assessment and signal that you're about to explain why it matters. This is what turns an awkward restart into a purposeful transition.
+        </div>
+      </div>
+      <div class="step-body">
+        <div style="margin-bottom:20px;">
+          <div class="sub-section-label">✦ A — Acknowledge What's Going Well (1–2 sentences)</div>
+          <div class="step-guide">
+            <strong>🌟 Lead with a genuine strength:</strong><br>
+            Find something specific and real from the assessment. Even a difficult case has a positive — seeking help, preparing food at home, awareness of symptoms.<br><br>
+            <em>"You've made some great progress since we last saw you…" or "One thing I noticed is that you're very aware of your body's signals, which is really going to help us…"</em>
+          </div>
+          <textarea class="step-textarea" id="summaryAtext" placeholder="e.g. Priya, I really appreciate how thorough you've been in tracking your symptoms — it's given us a really clear picture of what's been happening, and that kind of self-awareness is genuinely valuable in managing IBS." oninput="updateProgress(); countChars('summaryA')" style="min-height:90px;"></textarea>
+          <div class="char-count" id="charCountsummaryA">0 characters</div>
+        </div>
+        <div>
+          <div class="sub-section-label">✦ B — Summarise Findings &amp; Introduce the Key Problem (2–4 sentences)</div>
+          <div class="step-guide">
+            <strong>🔍 The bridge statement:</strong><br>
+            Name the key finding, signal that you're about to explain why it matters, and frame it as a shared problem you'll work on together.<br><br>
+            <em>"But looking at the bigger picture, the main thing that stands out is [problem]. I'd like to take a few minutes to explain what's happening and why — and then we'll work out some practical ways forward together."</em>
+          </div>
+          <textarea class="step-textarea" id="summaryBtext" placeholder="e.g. But when I look at everything together — your symptom pattern, your food diary, and what you've told me about your stress levels — there's a really clear picture emerging. The main thing I want to explore with you today is how some specific foods are likely triggering your symptoms. I'd love to explain what we think is going on in your gut, and then we'll look at some changes that can make a meaningful difference to your day-to-day comfort." oninput="updateProgress(); countChars('summaryB')" style="min-height:110px;"></textarea>
+          <div class="char-count" id="charCountsummaryB">0 characters</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Funnel header -->
+    <div class="funnel-header">
+      <span class="funnel-icon">🔽</span>
+      <div>
+        <div class="funnel-title">The DDR Funnel — Steps 1 to 4</div>
+        <div class="funnel-subtitle">Work through each step in order. Click to expand. Remember to ask what the patient already knows before launching into Step 1!</div>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps-grid">
+
+      <!-- STEP 1 -->
+      <div class="step-card" id="stepCard1">
+        <div class="step-header" onclick="toggleStep(1)">
+          <div class="step-num">1</div>
+          <div class="step-meta">
+            <div class="step-title">Broad Problem / Condition Explanation</div>
+            <div class="step-desc">Explain the disease/condition in general, patient-appropriate language</div>
+          </div>
+          <span class="step-toggle">▼</span>
+        </div>
+        <div class="step-body">
+          <div class="step-guide">
+            <strong>🗣️ What to cover:</strong><br>
+            Describe what the condition is, how it works physiologically, and why it matters. Use plain language.<br><br>
+            <em>"Our bodies require ___ to function… when ___ happens, it can cause…"</em><br><br>
+            ✦ Keep jargon-free — explain as if to a curious friend<br>
+            ✦ 3–5 sentences is enough — don't overwhelm<br>
+            ✦ End with a natural lead-in to the patient's specific case
+          </div>
+          <textarea class="step-textarea" id="step1text" placeholder="Write your broad explanation of the condition here…" oninput="updateProgress(); countChars(1)"></textarea>
+          <div class="char-count" id="charCount1">0 characters</div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-card" id="stepCard2">
+        <div class="step-header" onclick="toggleStep(2)">
+          <div class="step-num">2</div>
+          <div class="step-meta">
+            <div class="step-title">Narrow Down — Link to the Client</div>
+            <div class="step-desc">Connect the condition to THIS patient's presentation, symptoms, and results</div>
+          </div>
+          <span class="step-toggle">▼</span>
+        </div>
+        <div class="step-body">
+          <div class="step-guide">
+            <strong>🔗 Personalise it:</strong><br>
+            Use their name, their specific results, their symptoms, their history.<br><br>
+            <em>"In your case [name], looking at [specific finding], this explains the [symptom] you've been experiencing…"</em><br><br>
+            ✦ Reference actual values from the case — make it specific<br>
+            ✦ If untreated — what might happen? (empathetic, not alarming)<br>
+            ✦ This is the "it's about YOU" moment
+          </div>
+          <textarea class="step-textarea" id="step2text" placeholder="Write your personalised link to the patient here…" oninput="updateProgress(); countChars(2)"></textarea>
+          <div class="char-count" id="charCount2">0 characters</div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-card" id="stepCard3">
+        <div class="step-header" onclick="toggleStep(3)">
+          <div class="step-num">3</div>
+          <div class="step-meta">
+            <div class="step-title">Link to Diet / Nutrient Problem</div>
+            <div class="step-desc">Bridge the gap — show how current diet patterns are driving the condition</div>
+          </div>
+          <span class="step-toggle">▼</span>
+        </div>
+        <div class="step-body">
+          <div class="step-guide">
+            <strong>🥗 The dietary connection:</strong><br>
+            Reference specific foods, patterns, or nutrients from the diet history and show the pathway to the condition.<br><br>
+            <em>"Looking at your food diary, I can see [specific examples]… The reason this is contributing is because…"</em><br><br>
+            ✦ Avoid blame — frame as "what we can work on together"<br>
+            ✦ Name specific meals or patterns from their history<br>
+            ✦ Introduce the possibility of change
+          </div>
+          <textarea class="step-textarea" id="step3text" placeholder="Write your dietary link to the condition here…" oninput="updateProgress(); countChars(3)"></textarea>
+          <div class="char-count" id="charCount3">0 characters</div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-card" id="stepCard4">
+        <div class="step-header" onclick="toggleStep(4)">
+          <div class="step-num">4</div>
+          <div class="step-meta">
+            <div class="step-title">Key Goal(s) &amp; Positive Framing</div>
+            <div class="step-desc">Name 1–3 clear goals and how each will help — before diving into strategies</div>
+          </div>
+          <span class="step-toggle">▼</span>
+        </div>
+        <div class="step-body">
+          <div class="step-guide">
+            <strong>🎯 Scaffold the intervention:</strong><br>
+            Name ALL goals before explaining any of them in detail. This prevents information overwhelm and helps the patient track where the consultation is going.<br><br>
+            <em>"So what we can work on today is: a) ___, b) ___, and c) ___. Let me walk through each one and why it matters…"</em><br><br>
+            ✦ Keep to 1–3 broad goals<br>
+            ✦ Use hopeful, empowering language<br>
+            ✦ Ask: "How does that sound to you?"
+          </div>
+          <textarea class="step-textarea" id="step4text" placeholder="Write your goals and positive framing here…" oninput="updateProgress(); countChars(4)"></textarea>
+          <div class="char-count" id="charCount4">0 characters</div>
+        </div>
+      </div>
+
+    </div><!-- end steps-grid -->
+
+    <!-- Download -->
+    <div class="download-area">
+      <div class="download-info">
+        <strong>💾 Save Your Work</strong>
+        Download your completed DDR as a text file to review, share with your CE, or add to your portfolio.
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="clear-btn" onclick="clearAll()">🗑 Clear All</button>
+        <button class="download-btn" onclick="downloadDDR()">⬇ Download DDR (.txt)</button>
+      </div>
+    </div>
+
+  </div><!-- end builder tab -->
+
+
+  <!-- ══ CASE STUDIES TAB ══ -->
+  <div class="tab-content" id="content-cases">
+
+    <div class="case-intro">
+      <span style="font-size:32px;flex-shrink:0;">🏥</span>
+      <div>
+        <h2>Practice Case Studies</h2>
+        <p>Three new clinical scenarios to work through in groups. Each case includes a full clinical snapshot, diet history, key nutritional problems, and a DDR scaffold. Click <strong>"Load into DDR Builder"</strong> to pre-fill the patient and condition, then write your own DDR in the Builder tab.</p>
+      </div>
+    </div>
+
+    <div class="cases-grid">
+
+      <!-- ── CASE 1: IBS ── -->
+      <div class="case-card ibs">
+        <div class="case-card-header">
+          <div class="case-avatar">👩‍💻</div>
+          <div>
+            <div class="case-name">Priya, 34 years</div>
+            <span class="case-tag">IRRITABLE BOWEL SYNDROME (IBS)</span>
+          </div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-section-title">Clinical Snapshot</div>
+          <div class="case-text">Software engineer, desk-based role. Self-referred following GP diagnosis of IBS-Mixed (IBS-M). Reports alternating constipation and diarrhoea for 2 years, significant bloating (especially evenings), cramping after meals, and urgent bowel motions 3–4×/week. Symptom severity worsening during work deadlines. No red flags. Stool sample, colonoscopy, and coeliac serology all clear. Anxiety managed with CBT — no medication.</div>
+          <div class="case-section-title">Diet History Highlights</div>
+          <div class="case-text">
+            <ul>
+              <li>Breakfast: 2 slices wholegrain toast + honey + large flat white (oat milk)</li>
+              <li>Morning snack: apple, handful of cashews</li>
+              <li>Lunch: chickpea & vegetable soup (home-made, large serves)</li>
+              <li>Afternoon: 2–3 coffees, sometimes a muesli bar</li>
+              <li>Dinner: pasta/pizza or Indian takeaway (3–4×/wk) with garlic, onion, lentils</li>
+              <li>Evening: yoghurt (regular cow's milk) + dried mango</li>
+              <li>Water intake: adequate (~1.8L/day)</li>
+              <li>Alcohol: 1–2 glasses wine on weekends</li>
+            </ul>
+          </div>
+          <div class="case-section-title">Key Nutritional Problems</div>
+          <div class="case-text">Very high FODMAP load — fructans (wheat, garlic, onion, cashews), GOS (chickpeas, lentils), excess fructose (honey, dried mango), lactose (yoghurt); high caffeine intake likely worsening gut motility; insufficient spacing between high-FODMAP meals.</div>
+        </div>
+        <button class="case-expand-btn" onclick="toggleCase(this)">📖 View DDR Scaffold ▾</button>
+        <div class="case-expanded">
+          <div class="ddr-scaffold">
+            <div class="scaffold-row">
+              <strong>Opening Summary — Re-entering the Consultation</strong>
+              <div class="scaffold-text">Acknowledge her thorough symptom tracking and her proactive approach. Bridge to the FODMAP connection as the key finding.</div>
+              <div class="scaffold-prompt">💬 "Priya, I want to say — the detail you've kept in your symptom diary is genuinely impressive, and it's going to make a real difference to what we can do today. When I look at everything together, there's a really clear pattern emerging between some of the foods you're eating and the timing of your symptoms. I'd love to explain what I think is happening, and then we'll work out a practical plan together…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 1 — Broad Explanation of IBS &amp; FODMAPs</strong>
+              <div class="scaffold-text">Explain IBS: a disorder of gut-brain interaction, not structural disease. Explain FODMAPs: fermentable carbohydrates that draw fluid into the gut and are fermented by gut bacteria, producing gas and triggering symptoms in sensitive guts. Normal guts handle this fine — IBS guts are hypersensitive.</div>
+              <div class="scaffold-prompt">💬 "IBS involves a gut that is more sensitive than usual to the normal process of food being digested. Certain carbohydrates — we call them FODMAPs — are poorly absorbed in the small intestine, and when they reach the large intestine, gut bacteria ferment them, producing gas. For most people this is completely fine, but in IBS, this process triggers bloating, cramping, and changes in bowel habit…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 2 — Link to Priya</strong>
+              <div class="scaffold-text">Connect the IBS-M diagnosis to her specific symptoms — evening bloating, post-meal cramping, urgency. Note the stress-gut link (work deadlines → symptom flares). Reassure: IBS is real, manageable, and not dangerous.</div>
+              <div class="scaffold-prompt">💬 "In your case Priya, the pattern of bloating that builds through the day, the urgency, and the way your symptoms flare during work deadlines all fits the picture of IBS. The gut-brain connection is very real — stress genuinely affects gut motility and sensitivity. The good news is we have a well-researched dietary approach that helps around 70% of people with IBS…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 3 — Diet Link (High FODMAP Pattern)</strong>
+              <div class="scaffold-text">Walk through the high-FODMAP foods in her diary: garlic & onion (fructans — highest FODMAP load), chickpeas & lentils (GOS), honey & dried mango (excess fructose), wheat (fructans), cashews (GOS/fructans), yoghurt (lactose). Evening symptom timing matches high-FODMAP dinner.</div>
+              <div class="scaffold-prompt">💬 "Looking at your food diary, I can see that most of your meals contain multiple high-FODMAP ingredients — the garlic and onion in your dinner are actually the highest FODMAP foods we know of, and combining them with chickpeas or lentils and then yoghurt with dried mango in the evening creates a cumulative FODMAP load that is very likely driving your evening bloating…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 4 — Goals</strong>
+              <div class="scaffold-text">Goals: (a) trial a low-FODMAP elimination phase (2–6 weeks) with dietitian guidance; (b) identify and swap the top 3 trigger foods in her current diet; (c) reduce caffeine to ≤2 cups/day and separate from meals to reduce gut motility effects. Reassure: it's a temporary, structured elimination — not forever.</div>
+              <div class="scaffold-prompt">💬 "Today I'd like us to work on three things. First, we'll set up a short trial — usually 2 to 6 weeks — of a low-FODMAP diet. This isn't about cutting things out forever; it's a diagnostic tool to confirm your triggers. Second, I'll show you some simple swaps for the highest-FODMAP foods in your current diet. Third, we'll look at your caffeine timing, because that's a simple change that often makes a quick difference…"</div>
+            </div>
+          </div>
+          <button class="use-case-btn" onclick="loadCase('ibs', 'Priya, 34')">📝 Load into DDR Builder →</button>
+        </div>
+      </div><!-- case 1 IBS -->
+
+      <!-- ── CASE 2: HIGH CHOLESTEROL ── -->
+      <div class="case-card chol">
+        <div class="case-card-header">
+          <div class="case-avatar">👨‍🔧</div>
+          <div>
+            <div class="case-name">David, 52 years</div>
+            <span class="case-tag">DYSLIPIDAEMIA · METABOLIC SYNDROME</span>
+          </div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-section-title">Clinical Snapshot</div>
+          <div class="case-text">Electrician, physically active at work but sedentary at home. GP referral for dietary management of dyslipidaemia: LDL 5.2 mmol/L, HDL 0.9 mmol/L, TG 3.1 mmol/L. Total cholesterol: 7.8 mmol/L. BP: 138/88 mmHg. BMI 28.6 kg/m², waist circumference 101cm. No diabetes (fasting glucose 5.8 mmol/L — pre-diabetic range). Smoker (10 cigarettes/day). GP wants to avoid starting statin for 3 months if dietary intervention is effective. FH of MI in father at age 57.</div>
+          <div class="case-section-title">Diet History Highlights</div>
+          <div class="case-text">
+            <ul>
+              <li>Breakfast: bacon &amp; eggs (3–4×/wk), otherwise skips</li>
+              <li>Morning tea: meat pie or sausage roll from bakery</li>
+              <li>Lunch: deli roll with salami/ham + cheese, or fast food</li>
+              <li>Dinner: home-cooked — steak/lamb chops (4–5×/wk), roast vegetables (good), full-fat dairy</li>
+              <li>Snacks: chips, crackers with butter, cheese</li>
+              <li>Alcohol: 3–4 beers/night (6–7 nights/week)</li>
+              <li>Vegetables: 2–3 serves/day (mainly roasted)</li>
+              <li>Fish: rarely (1–2×/month)</li>
+              <li>Oats/legumes/nuts: rarely</li>
+            </ul>
+          </div>
+          <div class="case-section-title">Key Nutritional Problems</div>
+          <div class="case-text">Very high saturated fat intake (processed meats, full-fat dairy, fatty red meats, pastry); high dietary cholesterol; very low soluble fibre; high alcohol (driving elevated TG); low omega-3; low plant sterols; excess energy contributing to central adiposity and pre-diabetic glucose.</div>
+        </div>
+        <button class="case-expand-btn" onclick="toggleCase(this)">📖 View DDR Scaffold ▾</button>
+        <div class="case-expanded">
+          <div class="ddr-scaffold">
+            <div class="scaffold-row">
+              <strong>Opening Summary — Re-entering the Consultation</strong>
+              <div class="scaffold-text">Acknowledge his physical activity at work and the fact he's taken action by coming in. Acknowledge home-cooked dinners with vegetables as a strength. Bridge to the lipid results and family history as the key urgency.</div>
+              <div class="scaffold-prompt">💬 "David, a couple of things really stood out to me — the fact that you cook at home most evenings, and that you're on your feet all day at work. Those are genuine strengths. But when I look at your blood results alongside your family history, I think there's a real opportunity here to make changes that could significantly reduce your cardiovascular risk — and potentially avoid the need for medication. Can I walk you through what I'm seeing?"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 1 — Broad Explanation of Cholesterol &amp; CVD Risk</strong>
+              <div class="scaffold-text">Explain cholesterol: LDL transports fat to artery walls (atherogenesis); HDL removes it; TG are blood fats linked to liver fat and insulin resistance. Explain that diet influences all three. CVD risk is cumulative — lipids + BP + smoking + FH.</div>
+              <div class="scaffold-prompt">💬 "Cholesterol is a fatty substance in the blood. We have two main types: LDL — which we sometimes call 'lousy' — can build up on the walls of arteries over time, narrowing them and raising the risk of a heart attack or stroke. HDL — 'healthy' — does the opposite, helping to clear cholesterol away. The food we eat has a significant influence on both. Your triglycerides are also elevated — these are another type of blood fat strongly linked to diet, particularly alcohol intake…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 2 — Link to David</strong>
+              <div class="scaffold-text">Reference his LDL (5.2 — significantly elevated), low HDL (0.9 — below target), elevated TG (3.1), waist circumference (101cm), pre-diabetic glucose, borderline BP, and smoking. His father's MI at 57 makes this personal and urgent. He's 52 now — 5-year risk window.</div>
+              <div class="scaffold-prompt">💬 "In your case David, your LDL is 5.2 — that's well above the level we'd like to see. Your HDL is on the low side, and your triglycerides are elevated, which together with your waist circumference and borderline blood pressure tells me your cardiovascular risk is in a range where we really want to act. And your dad's heart attack at 57 — you're 52 now — means this isn't something we can put off…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 3 — Diet Link</strong>
+              <div class="scaffold-text">Saturated fat (processed meats, pastry, full-fat dairy, fatty red meat) → raises LDL. Alcohol (3–4 beers × 6–7 nights) → major driver of elevated TG; contributes ~3000+ kJ/day extra. Low soluble fibre → missed LDL-lowering opportunity. Low omega-3 → missed TG-lowering benefit.</div>
+              <div class="scaffold-prompt">💬 "Looking at your food diary, the two biggest drivers I can see are the saturated fat load and the alcohol. The bacon and eggs, meat pies, salami, and regular red meat all contain high levels of saturated fat, which directly raises LDL. And the beer — and I want to be honest with you here — at 3–4 beers most nights, that's a significant driver of your triglyceride level. It's also about 1,500-2,000 extra kilojoules a night that your body doesn't need…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 4 — Goals</strong>
+              <div class="scaffold-text">Goals: (a) reduce saturated fat — swap processed meats and limit red meat to 2–3×/week, choose lean cuts; (b) increase soluble fibre via oats, legumes, nuts — target 5–10g/day; (c) reduce alcohol to ≤2 standard drinks on days of drinking, with at least 3 alcohol-free nights/week. Bonus: introduce oily fish 2–3×/week.</div>
+              <div class="scaffold-prompt">💬 "There are three main things that will move the needle on your results before your GP follow-up. First, we'll work on reducing the saturated fat — particularly from processed meats and switching to leaner cuts. Second, we'll look at adding soluble fibre — specifically oats and legumes — because research shows this directly lowers LDL. And third, I'd like to talk honestly about the alcohol, because cutting back is the single most powerful thing we can do for your triglycerides…"</div>
+            </div>
+          </div>
+          <button class="use-case-btn" onclick="loadCase('chol', 'David, 52')">📝 Load into DDR Builder →</button>
+        </div>
+      </div><!-- case 2 cholesterol -->
+
+      <!-- ── CASE 3: MALNUTRITION ── -->
+      <div class="case-card mal">
+        <div class="case-card-header">
+          <div class="case-avatar">👴</div>
+          <div>
+            <div class="case-name">Ronald, 78 years</div>
+            <span class="case-tag">MALNUTRITION · POST-SURGICAL</span>
+          </div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-section-title">Clinical Snapshot</div>
+          <div class="case-text">Retired farmer, Day 5 post right hemicolectomy for colorectal adenocarcinoma. Referred by surgical team for inpatient nutrition assessment. Pre-operative weight 68kg (reported), current weight 64.2kg. Has lost 8kg in the past 3 months (pre-operatively). BMI 21.3 kg/m². Albumin: 26 g/L (↓). CRP: 42 mg/L (↑, post-surgical inflammation). Mild cognitive impairment (oriented, independent with ADLs pre-admission). Lives alone — wife passed 2 years ago. Tolerating free fluids only currently; commenced soft diet yesterday. Mouth sore from earlier NG tube.</div>
+          <div class="case-section-title">Diet History Highlights</div>
+          <div class="case-text">
+            <ul>
+              <li>Pre-admission: cooking declined after wife's death — mostly toast, tea, tinned soup</li>
+              <li>Appetite declining for 3+ months pre-operatively (early satiety, nausea)</li>
+              <li>Current intake (Day 5): sipping fluids + 30–40% of hospital meals</li>
+              <li>Dislikes: most hospital food ("too salty and soft")</li>
+              <li>Preferences: home-style meat, potatoes, vegetables; sweet milky tea</li>
+              <li>Dentures: fitting poorly since weight loss</li>
+              <li>No known allergies</li>
+            </ul>
+          </div>
+          <div class="case-section-title">Key Nutritional Problems</div>
+          <div class="case-text">Moderate-severe malnutrition (PG-SGA B/C): 3-month involuntary weight loss (&gt;10%), very low current intake, elevated surgical metabolic demands, hypoalbuminaemia, declining pre-admission diet quality. Barrier: poor dentition, bereavement-related appetite decline, poor palatability of current hospital diet.</div>
+        </div>
+        <button class="case-expand-btn" onclick="toggleCase(this)">📖 View DDR Scaffold ▾</button>
+        <div class="case-expanded">
+          <div class="ddr-scaffold">
+            <div class="scaffold-row">
+              <strong>Opening Summary — Re-entering the Consultation (Inpatient Adaptation)</strong>
+              <div class="scaffold-text">This is an inpatient — time may be limited. Keep the re-entry brief, warm, and dignified. Acknowledge his resilience or something he mentioned positively. Transition quickly but gently to the key concern (nutrition for recovery). Ask about his comfort first.</div>
+              <div class="scaffold-prompt">💬 "Ronald, thank you for being so patient while we stepped out. Before anything else — how are you feeling right now? [Listen.] I've had a chance to look at all your results and what you've told me about your eating, and the main thing I want to talk with you about today is making sure your body has everything it needs to heal well from this surgery. Would that be okay?"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 1 — Broad Explanation of Malnutrition &amp; Surgical Recovery</strong>
+              <div class="scaffold-text">Explain that food and nutrition are the body's building materials. Surgery dramatically increases the body's demand for protein and energy — to repair tissue, fight infection, and rebuild strength. When intake is low and demands are high, the body breaks down muscle and slows healing. This is not the patient's fault — it's a known consequence of illness and surgery.</div>
+              <div class="scaffold-prompt">💬 "Ronald, I want to explain something that I think will help make sense of why eating well matters so much right now. When we have surgery — even when everything goes perfectly — our bodies have to do an enormous amount of work to heal. Think of food as the building material. Our body needs protein especially to repair the surgical site, fight infection, and maintain the strength in our muscles. When we're not eating enough, the body has to find those materials somewhere — and it starts breaking down our own muscle tissue, which makes us weaker and slows recovery…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 2 — Link to Ronald</strong>
+              <div class="scaffold-text">Reference his weight loss (8kg in 3 months — significant, involuntary), his low albumin (26 g/L — protein stores depleted), his current poor intake (30–40% of meals), and the fact that surgery has further increased his demands at the worst possible time. Frame compassionately — reference his pre-existing difficult circumstances (living alone, bereavement).</div>
+              <div class="scaffold-prompt">💬 "In your case Ronald, looking at your results, I can see that your body has actually been under nutritional stress for quite a few months — the weight you've lost since [date] tells me your intake hasn't been meeting your body's needs for a while. And I understand — losing your wife, living alone, not feeling much like cooking. That's completely understandable. But what it means is that you're coming into this recovery already running low, and your body needs us to really focus on building that back up…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 3 — Diet Link (Current &amp; Pre-Admission)</strong>
+              <div class="scaffold-text">Pre-admission decline: cooking stopped after bereavement → mainly toast, tea, tinned soup → very low protein, energy, and micronutrients over months. Current: 30–40% of hospital meals + poor palatability of hospital food + sore mouth + ill-fitting dentures = large shortfall from requirements. Daily protein need ~90–100g; estimated current intake &lt;30g.</div>
+              <div class="scaffold-prompt">💬 "Looking at what you've been able to eat both before coming in and since your surgery, I can see that your intake is quite a way below what your body needs right now. Even at your best since the operation, you're getting less than a third of the protein your body needs to heal. And I understand — the hospital food isn't what you're used to, your mouth is still uncomfortable, and your dentures aren't fitting well. All of those things are getting in the way, and they're all things we can work on…"</div>
+            </div>
+            <div class="scaffold-row">
+              <strong>Step 4 — Goals</strong>
+              <div class="scaffold-text">Goals: (a) introduce oral nutritional supplements (ONS) — 2× fortified drinks/day between meals to increase protein and energy without relying on appetite; (b) modify hospital meals to match his preferences — soft meat, potato, vegetables; request dietitian-approved modifications; (c) referral to speech pathology for formal swallowing review and to dental/prosthodontics for denture assessment. Realistic, patient-centred, achievable in hospital setting.</div>
+              <div class="scaffold-prompt">💬 "There are three things I want to put in place for you starting today. First, I'm going to organise some nutritional drinks — they're like a milkshake, quite small, and you can have them between meals. They're specifically designed to give your body the protein and energy it needs when appetite is low. Second, I'm going to talk to the kitchen about adjusting your meals to be more like what you'd eat at home — proper meat and vegetables. And third, I want to make sure we get your mouth looked at and your dentures sorted, because that's going to make a big difference to your comfort and your ability to eat…"</div>
+            </div>
+          </div>
+          <button class="use-case-btn" onclick="loadCase('mal', 'Ronald, 78')">📝 Load into DDR Builder →</button>
+        </div>
+      </div><!-- case 3 malnutrition -->
+
+    </div><!-- cases-grid -->
+
+    <!-- Discussion Questions -->
+    <div class="ref-section" style="background:var(--uq-gold-pale);border:1px solid var(--uq-gold);">
+      <div class="ref-title" style="color:var(--uq-purple-dark);">💡 Discussion Questions for the Group</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+        <div style="background:white;border-radius:10px;padding:14px;border-left:4px solid var(--uq-gold);">
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;">The Re-entry Moment</strong>
+          <div style="font-size:13px;color:var(--text-light);line-height:1.6;">How does re-entering the consultation differ between Priya (outpatient, younger, stressed) and Ronald (inpatient, elderly, post-surgical)? What changes about your tone, pacing, and priorities?</div>
+        </div>
+        <div style="background:white;border-radius:10px;padding:14px;border-left:4px solid var(--uq-purple);">
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;">Sensitivity &amp; Language</strong>
+          <div style="font-size:13px;color:var(--text-light);line-height:1.6;">David drinks heavily and Ronald's diet declined after bereavement. How do you address sensitive lifestyle factors in the DDR without making the patient feel judged or blamed?</div>
+        </div>
+        <div style="background:white;border-radius:10px;padding:14px;border-left:4px solid var(--uq-purple);">
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;">Complexity of Causation</strong>
+          <div style="font-size:13px;color:var(--text-light);line-height:1.6;">Ronald's malnutrition has multiple intersecting causes — grief, surgery, dentition, hospital food. How do you keep the DDR clear and focused without oversimplifying a genuinely complex situation?</div>
+        </div>
+        <div style="background:white;border-radius:10px;padding:14px;border-left:4px solid var(--uq-purple);">
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;">Inpatient Adaptation</strong>
+          <div style="font-size:13px;color:var(--text-light);line-height:1.6;">If you had less than 2 minutes with Ronald (surgical team about to arrive), what are the ONE thing you'd say and the ONE action you'd take? How do you prioritise under pressure?</div>
+        </div>
+        <div style="background:white;border-radius:10px;padding:14px;border-left:4px solid var(--uq-purple);">
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;">The Positive Framing Challenge</strong>
+          <div style="font-size:13px;color:var(--text-light);line-height:1.6;">David's diet is quite poor across the board. What ONE genuine strength can you find to open with, and why does it matter to start there even if it feels minor?</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end cases tab -->
+
+
+  <!-- ══ GUIDE TAB ══ -->
+  <div class="tab-content" id="content-guide">
+
+    <div class="ref-section">
+      <div class="ref-title">🔽 The Intervention Structure — Visual Overview</div>
+      <p style="font-size:14px;color:var(--text-light);margin-bottom:20px;line-height:1.6;">The intervention begins with an <strong>Opening Summary</strong> — the confident re-entry after the break. Then the funnel moves from broad to personalised. This scaffolded approach ensures the patient understands <em>why</em> change matters before hearing <em>what</em> to change.</p>
+      <div class="funnel-diagram">
+        <div class="funnel-tier" style="background:linear-gradient(90deg,#6b4c0a,#a07820,var(--uq-gold));color:var(--uq-purple-dark);max-width:560px;">
+          <div class="funnel-tier-num" style="background:rgba(81,36,122,0.18);color:var(--uq-purple-dark);">☕</div>
+          <div>
+            <div class="funnel-tier-text">Opening Summary — Re-entering the Consultation</div>
+            <div class="funnel-tier-sub">Acknowledge a strength · Summarise key finding · Bridge to the DDR</div>
+          </div>
+        </div>
+        <div class="funnel-tier" style="background:linear-gradient(90deg,#3a1856,var(--uq-purple));color:white;max-width:500px;">
+          <div class="funnel-tier-num">1</div>
+          <div>
+            <div class="funnel-tier-text">Broad Condition / Problem Explanation</div>
+            <div class="funnel-tier-sub">General pathophysiology — why it matters, what it does to the body</div>
+          </div>
+        </div>
+        <div class="funnel-tier" style="background:linear-gradient(90deg,var(--uq-purple),var(--uq-purple-light));color:white;max-width:450px;">
+          <div class="funnel-tier-num">2</div>
+          <div>
+            <div class="funnel-tier-text">Narrow — Link to the Patient</div>
+            <div class="funnel-tier-sub">Their symptoms, results, lifestyle. "In your case…"</div>
+          </div>
+        </div>
+        <div class="funnel-tier" style="background:linear-gradient(90deg,var(--uq-purple-light),#9b6bcb);color:white;max-width:400px;">
+          <div class="funnel-tier-num">3</div>
+          <div>
+            <div class="funnel-tier-text">Link to Diet / Nutrient Problem</div>
+            <div class="funnel-tier-sub">Connect food diary findings to the condition's progression</div>
+          </div>
+        </div>
+        <div class="funnel-tier" style="background:linear-gradient(90deg,var(--uq-gold),var(--uq-gold-light));color:var(--uq-purple-dark);max-width:350px;">
+          <div class="funnel-tier-num" style="background:rgba(81,36,122,0.15);">4</div>
+          <div>
+            <div class="funnel-tier-text">Key Goals (Scaffolded)</div>
+            <div class="funnel-tier-sub">1–3 clear, positive goals. Name them before explaining each.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Condition quick-ref -->
+    <div class="ref-section">
+      <div class="ref-title">📋 Quick Reference — The Three Conditions</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+          <thead>
+            <tr style="background:var(--uq-purple);color:white;">
+              <th style="padding:12px 16px;text-align:left;">Condition</th>
+              <th style="padding:12px 16px;text-align:left;">Key Nutrients / Focus</th>
+              <th style="padding:12px 16px;text-align:left;">Core DDR Message</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:var(--ibs-light);">
+              <td style="padding:11px 16px;border-bottom:1px solid var(--border);font-weight:600;color:var(--ibs-mid);">IBS</td>
+              <td style="padding:11px 16px;border-bottom:1px solid var(--border);">FODMAPs (fructans, GOS, lactose, excess fructose, polyols); soluble fibre; fluid; caffeine; meal regularity</td>
+              <td style="padding:11px 16px;border-bottom:1px solid var(--border);">Fermentable carbohydrates → gas + fluid in gut → distension, cramping, altered motility in a hypersensitive gut</td>
+            </tr>
+            <tr style="background:var(--chol-light);">
+              <td style="padding:11px 16px;border-bottom:1px solid var(--border);font-weight:600;color:var(--chol-mid);">Dyslipidaemia</td>
+              <td style="padding:11px 16px;border-bottom:1px solid var(--border);">Saturated &amp; trans fats; soluble fibre; omega-3; plant sterols; alcohol (TG); dietary cholesterol</td>
+              <td style="padding:11px 16px;border-bottom:1px solid var(--border);">Sat fat raises LDL; soluble fibre lowers LDL; alcohol drives TG; omega-3 lowers TG; all diet-modifiable</td>
+            </tr>
+            <tr style="background:var(--mal-light);">
+              <td style="padding:11px 16px;font-weight:600;color:var(--mal-mid);">Malnutrition</td>
+              <td style="padding:11px 16px;">Energy (kJ), protein (g/kg BW), micronutrients; oral nutritional supplements; texture modification; appetite stimulation</td>
+              <td style="padding:11px 16px;">Inadequate intake + elevated demands = muscle catabolism, impaired immunity, delayed wound healing, increased LOS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Key principles -->
+    <div class="ref-section">
+      <div class="ref-title">🧠 Key Clinical Principles for These Cases</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+        <div style="border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <div style="font-size:22px;margin-bottom:8px;">🧩</div>
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;font-size:14px;">IBS: It's Not "All in Their Head"</strong>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.6;">IBS is a disorder of gut-brain interaction — neurologically real. Validate the patient's experience explicitly before and during the DDR. Stigma around IBS is a significant barrier to engagement.</p>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <div style="font-size:22px;margin-bottom:8px;">🍺</div>
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;font-size:14px;">Dyslipidaemia: Address Alcohol Honestly</strong>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.6;">Alcohol is the dominant driver of elevated TG in David's case. Avoid minimising or avoiding the topic — address it compassionately but directly. Frame it as the highest-leverage change, not a moral failing.</p>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <div style="font-size:22px;margin-bottom:8px;">🏥</div>
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;font-size:14px;">Malnutrition: Dignity &amp; Context First</strong>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.6;">Ronald's poor intake has a deeply human cause — bereavement. Acknowledge this before the clinical picture. A patient who feels understood will engage far more readily with nutrition goals.</p>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <div style="font-size:22px;margin-bottom:8px;">📏</div>
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;font-size:14px;">Inpatient DDR: Edit Ruthlessly</strong>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.6;">For Ronald in an inpatient setting, the DDR must be compressed — one clear "why" and one or two concrete actions. Practice saying the most important thing first, not last.</p>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <div style="font-size:22px;margin-bottom:8px;">🌱</div>
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;font-size:14px;">FODMAP: Temporary, Not Forever</strong>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.6;">Students often forget to reassure patients that the low-FODMAP elimination phase is a diagnostic tool, not a permanent diet. Emphasising this reduces anxiety and increases adherence.</p>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <div style="font-size:22px;margin-bottom:8px;">💬</div>
+          <strong style="color:var(--uq-purple);display:block;margin-bottom:6px;font-size:14px;">Ask First — Always</strong>
+          <p style="font-size:13px;color:var(--text-light);line-height:1.6;">Before Step 1, ask what the patient already knows. Priya may know about FODMAPs from Google. David may have tried a "cholesterol diet" before. Ronald may have strong opinions about hospital food. Start there.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end guide tab -->
+
+</div><!-- end main -->
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ <span id="toastMsg">Done!</span></div>
+
+<script>
+// ── QUOTES ──
+const quotes = [
+  { text: "Every new case is a new opportunity to connect science to a human story.", author: "— Clinical Educator" },
+  { text: "The art of dietetics is making the complex feel simple and the simple feel possible.", author: "— UQ Dietetics" },
+  { text: "A diagnosis is a label. A DDR is a conversation.", author: "— Clinical Educator" },
+  { text: "You don't have to know everything — you have to know how to think.", author: "— Clinical Supervisor" },
+  { text: "Patients don't need perfect. They need present, clear, and kind.", author: "— UQ Nutrition Faculty" },
+  { text: "The best DDR is the one the patient understands, remembers, and feels motivated by.", author: "— DANCE'N Collaborative" },
+  { text: "Every difficult case you practise with is a patient you'll serve better in the future.", author: "— Clinical Educator" },
+];
+
+const affirmations = [
+  { icon:'🌱', title:'New conditions, new growth.', body:"IBS, dyslipidaemia, malnutrition — each one stretches you into a more versatile clinician. The discomfort of unfamiliarity is exactly where expertise is built." },
+  { icon:'💡', title:'You know more than you think.', body:"The pathophysiology, the nutrition science, the communication skills — you've been building this foundation for years. Trust it." },
+  { icon:'🎯', title:'Specificity is kindness.', body:"A vague DDR leaves the patient uncertain. A specific, well-crafted one gives them something to hold onto. Your precision is a gift to your patients." },
+  { icon:'☕', title:'The re-entry matters as much as the DDR.', body:"How you step back in sets the entire tone for Part 2. Practise your opening line until it feels natural — confident, warm, purposeful." },
+  { icon:'🏥', title:'Inpatient and outpatient are different worlds.', body:"What works at a leisurely outpatient table doesn't work with a surgical team in the hallway. Learning to adapt your DDR to the setting is a vital clinical skill." },
+];
+
+let quoteIdx = 0, affirmIdx = 0;
+
+function updateQuote() {
+  const q = quotes[quoteIdx % quotes.length];
+  const el = document.getElementById('quoteText');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = '\u201C' + q.text + '\u201D';
+    document.getElementById('quoteAuthor').textContent = q.author;
+    el.style.opacity = 1;
+  }, 300);
+  quoteIdx++;
+}
+
+function updateAffirmation() {
+  const a = affirmations[affirmIdx % affirmations.length];
+  document.getElementById('affirmIcon').textContent = a.icon;
+  document.getElementById('affirmTitle').textContent = a.title;
+  document.getElementById('affirmBody').textContent = a.body;
+  affirmIdx++;
+}
+
+updateQuote(); updateAffirmation();
+setInterval(updateQuote, 8000);
+setInterval(updateAffirmation, 16000);
+
+// ── TABS ──
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.getElementById('content-' + name).classList.add('active');
+}
+
+// ── STEPS ──
+function toggleStep(n) {
+  const id = n === 'summary' ? 'summaryCard' : 'stepCard' + n;
+  document.getElementById(id).classList.toggle('open');
+}
+document.getElementById('summaryCard').classList.add('open');
+
+// ── CONDITION HINTS ──
+const conditionData = {
+  ibs:  { hint: '<strong>Focus on:</strong> FODMAP types (fructans, GOS, lactose, excess fructose, polyols); soluble vs insoluble fibre; caffeine and gut motility; meal spacing; stress-gut axis; symptom diary interpretation.' },
+  chol: { hint: '<strong>Focus on:</strong> Saturated fat (processed meats, full-fat dairy, pastry); soluble fibre (oats, legumes, psyllium); omega-3 (oily fish); plant sterols; alcohol → TG; dietary cholesterol vs sat fat impact. Key labs: LDL, HDL, TG, total cholesterol, hsCRP.' },
+  mal:  { hint: '<strong>Focus on:</strong> Energy (kJ/day), protein (g/kg BW/day — higher in surgical patients: 1.2–1.5g/kg), oral nutritional supplements (ONS), appetite stimulation strategies, texture modification, multidisciplinary input (speech pathology, OT, dental). Key: PG-SGA score, albumin, weight trend, % weight loss.' },
+};
+
+function conditionChanged() {
+  const val = document.getElementById('conditionSelect').value;
+  const box = document.getElementById('conditionHintBox');
+  if (val && conditionData[val]) {
+    document.getElementById('condHintBody').innerHTML = conditionData[val].hint;
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+  }
+  updateProgress();
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  const fields = [
+    document.getElementById('patientName').value,
+    document.getElementById('conditionSelect').value,
+    document.getElementById('summaryAtext').value,
+    document.getElementById('summaryBtext').value,
+    document.getElementById('step1text').value,
+    document.getElementById('step2text').value,
+    document.getElementById('step3text').value,
+    document.getElementById('step4text').value,
+  ];
+  const filled = fields.filter(f => f && f.trim().length > 10).length;
+  const pct = Math.round((filled / fields.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function countChars(n) {
+  const elId   = (n === 'summaryA') ? 'summaryAtext' : (n === 'summaryB') ? 'summaryBtext' : 'step' + n + 'text';
+  const cntId  = 'charCount' + n;
+  const el = document.getElementById(elId);
+  if (el && document.getElementById(cntId)) {
+    document.getElementById(cntId).textContent = el.value.length + ' characters';
+  }
+}
+
+// ── CASE STUDIES ──
+function toggleCase(btn) {
+  const expanded = btn.nextElementSibling;
+  const isOpen = expanded.classList.contains('open');
+  expanded.classList.toggle('open');
+  btn.textContent = isOpen ? '📖 View DDR Scaffold ▾' : '📖 Hide DDR Scaffold ▴';
+}
+
+const summaryOpeners = {
+  ibs: {
+    a: "Priya, I want to say — the detail you've kept tracking your symptoms is genuinely impressive, and that kind of self-awareness is going to make a real difference to what we work on today.",
+    b: "Looking at everything together — your symptom diary, your food diary, and the timing of your flares — there's a really clear pattern emerging. The main thing I want to explore with you is how some specific foods in your diet are likely triggering your symptoms. I'd love to take a few minutes to explain what I think is happening in your gut, and then we'll put together a practical plan. Does that sound okay?"
+  },
+  chol: {
+    a: "David, a couple of things really stood out to me — the fact that you cook at home most evenings, and that you're on your feet all day at work. Those are genuine strengths worth building on.",
+    b: "But when I look at your blood results alongside your family history, I think there's a real opportunity here to make some changes that could significantly reduce your cardiovascular risk — and potentially avoid needing medication. I'd like to walk you through what's driving your results and then we'll work out a clear, practical plan together. Are you happy for me to take you through it?"
+  },
+  mal: {
+    a: "Ronald, thank you for your patience while we were out. Before anything else — how are you feeling right now? [Listen and respond warmly.] I appreciate you being so open with me today.",
+    b: "I've had a chance to look at all your results and everything you've told me, and the main thing I want to talk with you about is making sure your body has everything it needs to heal well from this surgery. I know eating hasn't been easy lately — and I completely understand why. There are some specific things we can do to help, and I'd like to walk you through them. Would that be okay?"
+  }
+};
+
+function loadCase(condition, patient) {
+  document.getElementById('conditionSelect').value = condition;
+  document.getElementById('patientName').value = patient;
+  conditionChanged();
+
+  const opener = summaryOpeners[condition] || { a: '', b: '' };
+  document.getElementById('summaryAtext').value = opener.a;
+  document.getElementById('summaryBtext').value = opener.b;
+
+  switchTab('builder');
+  showToast('Case loaded! Start with the Opening Summary. 🎯');
+  setTimeout(() => {
+    document.getElementById('summaryCard').classList.add('open');
+    document.getElementById('summaryAtext').focus();
+  }, 300);
+}
+
+// ── DOWNLOAD ──
+function downloadDDR() {
+  const patient = document.getElementById('patientName').value || 'Unknown Patient';
+  const cond = document.getElementById('conditionSelect');
+  const condName = cond.options[cond.selectedIndex]?.text || 'Not specified';
+  const sA = document.getElementById('summaryAtext').value;
+  const sB = document.getElementById('summaryBtext').value;
+  const s1 = document.getElementById('step1text').value;
+  const s2 = document.getElementById('step2text').value;
+  const s3 = document.getElementById('step3text').value;
+  const s4 = document.getElementById('step4text').value;
+  const now = new Date().toLocaleDateString('en-AU', { day:'numeric', month:'long', year:'numeric' });
+
+  if (!sA && !sB && !s1 && !s2 && !s3 && !s4) { showToast('Write your DDR before downloading! ✏️'); return; }
+
+  const content = `
+╔═══════════════════════════════════════════════════════════════╗
+║        UQ CLINIC — PERSONALISED DIET-DISEASE RELATIONSHIP     ║
+╚═══════════════════════════════════════════════════════════════╝
+
+Patient:    ${patient}
+Condition:  ${condName}
+Date:       ${now}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 2 OPENING — SUMMARY & TRANSITION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A — POSITIVE ACKNOWLEDGEMENT
+──────────────────────────────
+${sA || '[Not completed]'}
+
+B — SUMMARY OF FINDINGS & TRANSITION TO DDR
+─────────────────────────────────────────────
+${sB || '[Not completed]'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THE DDR FUNNEL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1 — BROAD CONDITION / PROBLEM EXPLANATION
+───────────────────────────────────────────────
+${s1 || '[Not completed]'}
+
+STEP 2 — NARROW DOWN: LINK TO THE PATIENT
+───────────────────────────────────────────
+${s2 || '[Not completed]'}
+
+STEP 3 — LINK TO DIET / NUTRIENT PROBLEM
+──────────────────────────────────────────
+${s3 || '[Not completed]'}
+
+STEP 4 — KEY GOALS & POSITIVE FRAMING
+───────────────────────────────────────
+${s4 || '[Not completed]'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Generated using UQ Nutrition & Dietetics DDR Practice Cases
+Tip: Ask what the patient already knows before launching into Step 1!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+`.trim();
+
+  const blob = new Blob([content], { type:'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `DDR_${patient.replace(/[^a-z0-9]/gi,'_')}_${cond.value || 'general'}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('DDR downloaded! 🎉');
+}
+
+function clearAll() {
+  if (!confirm('Clear all your work? This cannot be undone.')) return;
+  ['summaryAtext','summaryBtext','step1text','step2text','step3text','step4text'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('patientName').value = '';
+  document.getElementById('conditionSelect').value = '';
+  document.getElementById('conditionHintBox').style.display = 'none';
+  ['summaryA','summaryB',1,2,3,4].forEach(n => {
+    const el = document.getElementById('charCount' + n);
+    if (el) el.textContent = '0 characters';
+  });
+  updateProgress();
+  showToast('Cleared! Ready for a new case. 🔄');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+</script>
+</body>
+</html>
