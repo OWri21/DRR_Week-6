@@ -128,7 +128,8 @@
   .step-card.open .step-toggle { transform:rotate(180deg); }
 
   .step-body { padding:0 22px; max-height:0; overflow:hidden; transition:max-height 0.35s ease,padding 0.3s; }
-  .step-card.open .step-body { max-height:700px; padding:18px 22px 22px; }
+  .step-card.open .step-body { max-height:2000px; padding:18px 22px 22px; }
+  .summary-card.open .step-body { max-height:2000px; padding:18px 22px 22px; }
 
   .step-guide { background:var(--bg); border-left:4px solid var(--uq-gold); border-radius:0 8px 8px 0; padding:12px 16px; margin-bottom:14px; font-size:13px; color:var(--text-light); line-height:1.7; }
   .step-guide strong { color:var(--uq-purple); }
@@ -401,22 +402,49 @@
         <div class="step-header" onclick="toggleStep(3)">
           <div class="step-num">3</div>
           <div class="step-meta">
-            <div class="step-title">Link to Diet / Nutrient Problem</div>
-            <div class="step-desc">Bridge the gap — show how current diet patterns are driving the condition</div>
+            <div class="step-title">The Mechanism — Diet → Physiology → Disease</div>
+            <div class="step-desc">Two distinct outputs: written clinical statement first, then verbal patient explanation</div>
           </div>
           <span class="step-toggle">▼</span>
         </div>
         <div class="step-body">
-          <div class="step-guide">
-            <strong>🥗 The dietary connection:</strong><br>
-            Reference specific foods, patterns, or nutrients from the diet history and show the pathway to the condition.<br><br>
-            <em>"Looking at your food diary, I can see [specific examples]… The reason this is contributing is because…"</em><br><br>
-            ✦ Avoid blame — frame as "what we can work on together"<br>
-            ✦ Name specific meals or patterns from their history<br>
-            ✦ Introduce the possibility of change
+
+          <div style="background:var(--uq-purple-dark);color:white;border-radius:10px;padding:14px 18px;margin-bottom:20px;font-size:13px;line-height:1.7;">
+            <strong style="color:var(--uq-gold-light);display:block;margin-bottom:5px;font-size:14px;">⚠️ Step 3 = clinical reasoning — not dietary advice, not patient education</strong>
+            The mechanism statement and the verbal explanation are two <em>different</em> outputs. Write the clinical statement first, then translate it for the patient. What gets marked in assessments is the written mechanism — concise, biological, third-person.
           </div>
-          <textarea class="step-textarea" id="step3text" placeholder="Write your dietary link to the condition here…" oninput="updateProgress(); countChars(3)"></textarea>
-          <div class="char-count" id="charCount3">0 characters</div>
+
+          <div style="margin-bottom:22px;">
+            <div class="sub-section-label">✦ A — Written Mechanism Statement (clinical language — what you write / what is assessed)</div>
+            <div class="step-guide">
+              <strong>Format: [Dietary factor] → [Physiological process] → [Disease outcome]</strong><br><br>
+              ✦ Start with the <em>dietary factor</em> — not the disease<br>
+              ✦ End with the <em>disease outcome</em><br>
+              ✦ Third-person, clinical language. Concise — if the mechanism is clear, you have enough.<br><br>
+              ❌ <strong>Do NOT include:</strong> dietary recommendations, client-facing language, symptoms/fatigue, food sources, background education.<br><br>
+              <strong>Model example — Iron Deficiency Anaemia:</strong><br>
+              <em style="color:var(--uq-purple);">"Low intake of haem iron reduces the availability of highly bioavailable iron for absorption. Concurrent consumption of calcium-rich foods inhibits intestinal iron absorption through competitive interactions, further reducing iron bioavailability. Together, reduced iron intake and impaired absorption limit iron availability for haemoglobin synthesis, leading to iron deficiency anaemia."</em>
+            </div>
+            <textarea class="step-textarea" id="step3text"
+              placeholder="Write your clinical mechanism statement here...&#10;&#10;Format: [Dietary factor] → [physiological process] → [disease outcome]"
+              oninput="updateProgress(); countChars(3)" style="font-family:'DM Mono',monospace;font-size:13px;min-height:120px;"></textarea>
+            <div class="char-count" id="charCount3">0 characters</div>
+          </div>
+
+          <div>
+            <div class="sub-section-label">✦ B — Verbal Explanation to the Patient (accessible language — for the consultation)</div>
+            <div class="step-guide">
+              <strong>Translate the mechanism above into language the patient can understand:</strong><br>
+              Use their name, reference their specific food diary, and connect it to their experience.<br><br>
+              <em>"The reason this matters is because [accessible version]… and when I look at your food diary, I can see [examples]…"</em><br><br>
+              ✦ This is NOT what gets written as the mechanism in your chart or assessment — it is how you communicate it clinically
+            </div>
+            <textarea class="step-textarea" id="step3btext"
+              placeholder="Write your verbal patient explanation here — accessible language, personalised to their food diary…"
+              oninput="countChars('3b')" style="min-height:100px;"></textarea>
+            <div class="char-count" id="charCount3b">0 characters</div>
+          </div>
+
         </div>
       </div>
 
@@ -521,9 +549,11 @@
               <div class="scaffold-prompt">💬 "In your case Priya, the pattern of bloating that builds through the day, the urgency, and the way your symptoms flare during work deadlines all fits the picture of IBS. The gut-brain connection is very real — stress genuinely affects gut motility and sensitivity. The good news is we have a well-researched dietary approach that helps around 70% of people with IBS…"</div>
             </div>
             <div class="scaffold-row">
-              <strong>Step 3 — Diet Link (High FODMAP Pattern)</strong>
-              <div class="scaffold-text">Walk through the high-FODMAP foods in her diary: garlic & onion (fructans — highest FODMAP load), chickpeas & lentils (GOS), honey & dried mango (excess fructose), wheat (fructans), cashews (GOS/fructans), yoghurt (lactose). Evening symptom timing matches high-FODMAP dinner.</div>
-              <div class="scaffold-prompt">💬 "Looking at your food diary, I can see that most of your meals contain multiple high-FODMAP ingredients — the garlic and onion in your dinner are actually the highest FODMAP foods we know of, and combining them with chickpeas or lentils and then yoghurt with dried mango in the evening creates a cumulative FODMAP load that is very likely driving your evening bloating…"</div>
+              <strong>Step 3A — Mechanism Statement (clinical language)</strong>
+              <div class="scaffold-text">Format: [Dietary factor] → [Physiological process] → [Disease outcome]. Third-person, no advice, no patient language.</div>
+              <div class="scaffold-prompt" style="border-left-color:var(--uq-purple);color:var(--uq-purple-dark);font-style:normal;font-family:'DM Mono',monospace;font-size:12px;">📋 "High dietary FODMAP load — comprising fructans from wheat, garlic and onion; galacto-oligosaccharides from chickpeas and cashews; excess fructose from honey and dried mango; and lactose from yoghurt — results in poor small intestinal absorption. These fermentable substrates reach the large intestine where colonic bacteria rapidly ferment them, producing gas and osmotic fluid shifts. In a viscerally hypersensitive gut, this distension and altered luminal environment triggers bloating, abdominal cramping, and altered bowel habit, consistent with IBS-M."</div>
+              <strong style="color:var(--uq-purple-light);display:block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.5px;">STEP 3B — Verbal Explanation (patient-facing)</strong>
+              <div class="scaffold-prompt">💬 "Looking at your food diary, most of your meals contain multiple high-FODMAP ingredients — the garlic and onion alone are the highest FODMAP foods we know of. In your gut, these aren't fully absorbed, so they travel to your large intestine where bacteria ferment them, producing gas. For most people this is fine, but in IBS your gut is much more sensitive to that process — which explains the timing of your evening bloating…"</div>
             </div>
             <div class="scaffold-row">
               <strong>Step 4 — Goals</strong>
@@ -583,9 +613,11 @@
               <div class="scaffold-prompt">💬 "In your case David, your LDL is 5.2 — that's well above the level we'd like to see. Your HDL is on the low side, and your triglycerides are elevated, which together with your waist circumference and borderline blood pressure tells me your cardiovascular risk is in a range where we really want to act. And your dad's heart attack at 57 — you're 52 now — means this isn't something we can put off…"</div>
             </div>
             <div class="scaffold-row">
-              <strong>Step 3 — Diet Link</strong>
-              <div class="scaffold-text">Saturated fat (processed meats, pastry, full-fat dairy, fatty red meat) → raises LDL. Alcohol (3–4 beers × 6–7 nights) → major driver of elevated TG; contributes ~3000+ kJ/day extra. Low soluble fibre → missed LDL-lowering opportunity. Low omega-3 → missed TG-lowering benefit.</div>
-              <div class="scaffold-prompt">💬 "Looking at your food diary, the two biggest drivers I can see are the saturated fat load and the alcohol. The bacon and eggs, meat pies, salami, and regular red meat all contain high levels of saturated fat, which directly raises LDL. And the beer — and I want to be honest with you here — at 3–4 beers most nights, that's a significant driver of your triglyceride level. It's also about 1,500-2,000 extra kilojoules a night that your body doesn't need…"</div>
+              <strong>Step 3A — Mechanism Statement (clinical language)</strong>
+              <div class="scaffold-text">Format: [Dietary factor] → [Physiological process] → [Disease outcome]. Third-person, no advice, no patient language.</div>
+              <div class="scaffold-prompt" style="border-left-color:var(--uq-purple);color:var(--uq-purple-dark);font-style:normal;font-family:'DM Mono',monospace;font-size:12px;">📋 "High intake of saturated fatty acids from processed meats, full-fat dairy, and fatty red meat downregulates hepatic LDL receptor expression and upregulates de novo cholesterol synthesis, elevating serum LDL. Low dietary soluble fibre reduces bile acid sequestration in the gut, limiting hepatic cholesterol clearance and further raising LDL. Excess alcohol consumption promotes hepatic de novo lipogenesis and increased VLDL secretion, elevating serum triglycerides. Together, these dietary patterns produce combined dyslipidaemia characterised by elevated LDL and triglycerides with low HDL, increasing cardiovascular risk."</div>
+              <strong style="color:var(--uq-purple-light);display:block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.5px;">STEP 3B — Verbal Explanation (patient-facing)</strong>
+              <div class="scaffold-prompt">💬 "Looking at your food diary David, the two biggest drivers are the saturated fat and the alcohol. The processed meats, meat pies, and regular red meat all raise the 'lousy' LDL cholesterol by affecting how your liver processes fat. And the beer — and I want to be honest with you here — at 3–4 most nights, that's the main driver of your elevated triglycerides. Your liver converts that alcohol into fat in the blood…"</div>
             </div>
             <div class="scaffold-row">
               <strong>Step 4 — Goals</strong>
@@ -643,9 +675,11 @@
               <div class="scaffold-prompt">💬 "In your case Ronald, looking at your results, I can see that your body has actually been under nutritional stress for quite a few months — the weight you've lost since [date] tells me your intake hasn't been meeting your body's needs for a while. And I understand — losing your wife, living alone, not feeling much like cooking. That's completely understandable. But what it means is that you're coming into this recovery already running low, and your body needs us to really focus on building that back up…"</div>
             </div>
             <div class="scaffold-row">
-              <strong>Step 3 — Diet Link (Current &amp; Pre-Admission)</strong>
-              <div class="scaffold-text">Pre-admission decline: cooking stopped after bereavement → mainly toast, tea, tinned soup → very low protein, energy, and micronutrients over months. Current: 30–40% of hospital meals + poor palatability of hospital food + sore mouth + ill-fitting dentures = large shortfall from requirements. Daily protein need ~90–100g; estimated current intake &lt;30g.</div>
-              <div class="scaffold-prompt">💬 "Looking at what you've been able to eat both before coming in and since your surgery, I can see that your intake is quite a way below what your body needs right now. Even at your best since the operation, you're getting less than a third of the protein your body needs to heal. And I understand — the hospital food isn't what you're used to, your mouth is still uncomfortable, and your dentures aren't fitting well. All of those things are getting in the way, and they're all things we can work on…"</div>
+              <strong>Step 3A — Mechanism Statement (clinical language)</strong>
+              <div class="scaffold-text">Format: [Dietary factor] → [Physiological process] → [Disease outcome]. Third-person, no advice, no patient language.</div>
+              <div class="scaffold-prompt" style="border-left-color:var(--uq-purple);color:var(--uq-purple-dark);font-style:normal;font-family:'DM Mono',monospace;font-size:12px;">📋 "Prolonged inadequate dietary energy and protein intake — stemming from bereavement-associated appetite decline, poor meal preparation, and current post-surgical inappetence — creates a sustained negative nitrogen balance. Insufficient dietary protein limits substrate availability for tissue repair, immune function, and visceral protein synthesis, as evidenced by hypoalbuminaemia (26 g/L). Concurrent energy deficit promotes skeletal muscle catabolism as an endogenous energy source, contributing to the observed involuntary weight loss and impaired post-surgical recovery."</div>
+              <strong style="color:var(--uq-purple-light);display:block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.5px;">STEP 3B — Verbal Explanation (patient-facing)</strong>
+              <div class="scaffold-prompt">💬 "Ronald, looking at what you've been able to eat — both in the months before coming in and since your surgery — your intake is well below what your body needs right now. Even at your best since the operation, you're getting less than a third of the protein your body needs to heal. When that happens, your body has to find protein somewhere, so it starts drawing on your own muscle — which makes you weaker and slows healing…"</div>
             </div>
             <div class="scaffold-row">
               <strong>Step 4 — Goals</strong>
@@ -720,8 +754,8 @@
         <div class="funnel-tier" style="background:linear-gradient(90deg,var(--uq-purple-light),#9b6bcb);color:white;max-width:400px;">
           <div class="funnel-tier-num">3</div>
           <div>
-            <div class="funnel-tier-text">Link to Diet / Nutrient Problem</div>
-            <div class="funnel-tier-sub">Connect food diary findings to the condition's progression</div>
+            <div class="funnel-tier-text">The Mechanism — Why Diet Drives This Disease</div>
+            <div class="funnel-tier-sub">Biological pathway first ([diet] → [process] → [disease]), then food diary evidence</div>
           </div>
         </div>
         <div class="funnel-tier" style="background:linear-gradient(90deg,var(--uq-gold),var(--uq-gold-light));color:var(--uq-purple-dark);max-width:350px;">
@@ -910,12 +944,11 @@ function updateProgress() {
 }
 
 function countChars(n) {
-  const elId   = (n === 'summaryA') ? 'summaryAtext' : (n === 'summaryB') ? 'summaryBtext' : 'step' + n + 'text';
-  const cntId  = 'charCount' + n;
+  const idMap = { summaryA: 'summaryAtext', summaryB: 'summaryBtext', '3b': 'step3btext' };
+  const elId  = idMap[n] ? idMap[n] : 'step' + n + 'text';
   const el = document.getElementById(elId);
-  if (el && document.getElementById(cntId)) {
-    document.getElementById(cntId).textContent = el.value.length + ' characters';
-  }
+  const cc = document.getElementById('charCount' + n);
+  if (el && cc) cc.textContent = el.value.length + ' characters';
 }
 
 // ── CASE STUDIES ──
@@ -968,6 +1001,7 @@ function downloadDDR() {
   const s1 = document.getElementById('step1text').value;
   const s2 = document.getElementById('step2text').value;
   const s3 = document.getElementById('step3text').value;
+  const s3b = document.getElementById('step3btext')?.value || '';
   const s4 = document.getElementById('step4text').value;
   const now = new Date().toLocaleDateString('en-AU', { day:'numeric', month:'long', year:'numeric' });
 
@@ -1006,17 +1040,22 @@ STEP 2 — NARROW DOWN: LINK TO THE PATIENT
 ───────────────────────────────────────────
 ${s2 || '[Not completed]'}
 
-STEP 3 — LINK TO DIET / NUTRIENT PROBLEM
-──────────────────────────────────────────
+STEP 3A — MECHANISM STATEMENT (clinical language: diet → physiology → disease)
+────────────────────────────────────────────────────────────────────────────────
 ${s3 || '[Not completed]'}
 
-STEP 4 — KEY GOALS & POSITIVE FRAMING
+${s3b ? `STEP 3B — VERBAL EXPLANATION TO PATIENT (accessible language for the consultation)
+──────────────────────────────────────────────────────────────────────────────────────
+${s3b}
+
+` : ''}STEP 4 — KEY GOALS & POSITIVE FRAMING
 ───────────────────────────────────────
 ${s4 || '[Not completed]'}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Generated using UQ Nutrition & Dietetics DDR Practice Cases
-Tip: Ask what the patient already knows before launching into Step 1!
+Step 3A = clinical mechanism statement (what is assessed in written work)
+Step 3B = verbal explanation to patient (consultation practice)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 `.trim();
 
@@ -1032,13 +1071,14 @@ Tip: Ask what the patient already knows before launching into Step 1!
 
 function clearAll() {
   if (!confirm('Clear all your work? This cannot be undone.')) return;
-  ['summaryAtext','summaryBtext','step1text','step2text','step3text','step4text'].forEach(id => {
-    document.getElementById(id).value = '';
+  ['summaryAtext','summaryBtext','step1text','step2text','step3text','step3btext','step4text'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
   });
   document.getElementById('patientName').value = '';
   document.getElementById('conditionSelect').value = '';
   document.getElementById('conditionHintBox').style.display = 'none';
-  ['summaryA','summaryB',1,2,3,4].forEach(n => {
+  ['summaryA','summaryB',1,2,3,'3b',4].forEach(n => {
     const el = document.getElementById('charCount' + n);
     if (el) el.textContent = '0 characters';
   });
